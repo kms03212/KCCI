@@ -10,4 +10,4 @@ APB 담당 구현 파일과 실제 파형, 개인 구현 범위를 대조 중입
 
 ## Notion 상세 설명
 
-https://www.notion.so/43702e1d1b2b811a9af2e86461fd7c93
+https://www.notion.so/3f902e1d1b2b816d817de45d816842e6
