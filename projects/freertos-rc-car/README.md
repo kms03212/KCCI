@@ -11,3 +11,12 @@ STM32와 FreeRTOS로 버튼, 거리 측정, 모터 제어, 표시 기능을 Task
 ## Notion 상세 설명
 
 https://www.notion.so/43702e1d1b2b81b18df7c6cf5dd16341
+
+## 전송본에서 확인한 구조
+
+- `freertos.c`는 Motor, Button, Comm, Distance, Display 기능 Task 5개와 기본 Task 1개를 생성합니다.
+- 버튼, 통신, 거리 명령을 위한 Queue 3개와 LCD Mutex 1개가 정의돼 있습니다.
+- 최종 발표자료에는 블루투스 수동 조종과 초음파 3방향 측정 기반 자동주행이 설명돼 있습니다.
+- 코너 측정값의 변동, 바닥과 배터리 상태에 따른 주행 편차는 발표자료에 적힌 한계입니다.
+
+실물 동작 영상과 기능별 결과는 계속 대조 중입니다.
