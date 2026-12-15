@@ -7,3 +7,7 @@ MicroBlaze, AXI4-Lite 레지스터, SPI Master/Slave, 4자리 FND를 Basys3 단�
 레지스터 맵, 시뮬레이션 파형, 실물 영상의 일치 여부를 확인 중입니다.
 
 이 문서는 포트폴리오 초안입니다. 원본 코드와 결과 자료를 대조한 뒤 확정합니다.
+
+## Notion 상세 설명
+
+https://www.notion.so/43702e1d1b2b8148b94ef68594fe9160
