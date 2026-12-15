@@ -21,7 +21,7 @@
 | 프로젝트 | GitHub | Notion |
 |---|---|---|
 | RV32I CPU·APB | [코드·자료](projects/rv32i-apb/README.md) | [상세 설명](https://www.notion.so/3f902e1d1b2b816d817de45d816842e6) |
-| FIFO UVM | [코드·자료](projects/fifo-uvm/README.md) | [상세 설명](https://www.notion.so/3f902e1d1b2b81959838e53fd1d2bcef) |
+| FIFO UVM | [코드·자료](projects/fifo-uvm/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81adac23fd8db5352918) |
 | AXI SPI FND | [코드·자료](projects/axi-spi-fnd/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b8148b94ef68594fe9160) |
 | STM32 Elevator | [코드·자료](projects/stm32-elevator/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81e09844f66474655601) |
 | FreeRTOS RC Car | [코드·자료](projects/freertos-rc-car/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81b18df7c6cf5dd16341) |
