@@ -10,5 +10,5 @@
 
 ## Notion 상세 설명
 
-https://www.notion.so/43702e1d1b2b81adac23fd8db5352918
+https://www.notion.so/3f902e1d1b2b81959838e53fd1d2bcef
 
