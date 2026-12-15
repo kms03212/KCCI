@@ -15,3 +15,13 @@
 ## 자료 사용 기준
 
 팀 프로젝트에서는 개인 담당 범위와 팀 전체 결과를 구분합니다. 수치와 동작 결과는 보존된 로그·파형·영상으로 확인된 범위만 기재합니다. AI를 활용한 보고서 작성 및 평가 활동은 포트폴리오 대상에서 제외했습니다.
+
+## 프로젝트별 상세 페이지
+
+| 프로젝트 | GitHub | Notion |
+|---|---|---|
+| RV32I CPU·APB | [코드·자료](projects/rv32i-apb/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b811a9af2e86461fd7c93) |
+| FIFO UVM | [코드·자료](projects/fifo-uvm/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81adac23fd8db5352918) |
+| AXI SPI FND | [코드·자료](projects/axi-spi-fnd/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b8148b94ef68594fe9160) |
+| STM32 Elevator | [코드·자료](projects/stm32-elevator/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81e09844f66474655601) |
+| FreeRTOS RC Car | [코드·자료](projects/freertos-rc-car/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81b18df7c6cf5dd16341) |
