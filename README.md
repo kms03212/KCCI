@@ -7,7 +7,7 @@
 | 프로젝트 | 내용 | 현재 자료 상태 |
 |---|---|---|
 | RV32I CPU·APB | Multi-Cycle CPU와 APB RAM·GPI·GPO 연동, 누적 SUM 프로그램 시뮬레이션 | 팀 발표자료와 CPU RTL 확보. APB 개인 구현 범위 대조 중 |
-| FIFO UVM | 8비트·깊이 16 동기식 FIFO 검증 | 발표자료와 Verdi 결과 보존. 원본 FIFO RTL/TB 파일 손상 |
+| FIFO UVM | 8비트·깊이 16 동기식 FIFO 검증 | 최종 발표자료 확보. 원본 FIFO RTL/TB 파일 소실 |
 | AXI SPI FND | AXI4-Lite, SPI Master/Slave, 4자리 FND 통합 | RTL·테스트벤치·Block Design 확보. 실물 결과 대조 중 |
 | STM32 Elevator | 층 감지 센서와 스텝모터를 이용한 3층 제어 | 소스·발표·동작 자료 대조 중 |
 | FreeRTOS RC Car | 센서·모터·표시 기능을 Task로 분리한 주행 제어 | 소스·발표·동작 자료 대조 중 |
