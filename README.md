@@ -1,27 +1,25 @@
-# 김민선 | RTL·FPGA 설계 및 검증
+# 김민선 · RTL·FPGA 설계 및 기능 검증
 
-반도체 RTL·FPGA 설계와 기능 검증 프로젝트를 정리하는 저장소입니다. 프로젝트 설명은 실제 코드와 결과 자료를 확인하며 단계적으로 추가합니다.
+CPU·버스·UVM 검증과 임베디드 통합 프로젝트를 정리한 포트폴리오 저장소입니다.
 
-## 주요 프로젝트
+## 프로젝트
 
-| 프로젝트 | 내용 | 현재 자료 상태 |
-|---|---|---|
-| RV32I CPU·APB | Multi-Cycle CPU와 APB RAM·GPI·GPO 연동, 누적 SUM 프로그램 시뮬레이션 | 팀 발표자료와 CPU RTL 확보. APB 개인 구현 범위 대조 중 |
-| FIFO UVM | 8비트·깊이 16 동기식 FIFO 검증 | 최종 발표자료 확보. 원본 FIFO RTL/TB 파일 소실 |
-| AXI SPI FND | AXI4-Lite, SPI Master/Slave, 4자리 FND 통합 | RTL·테스트벤치·Block Design 확보. 실물 결과 대조 중 |
-| STM32 Elevator | 층 감지 센서와 스텝모터를 이용한 3층 제어 | 소스·발표·동작 자료 대조 중 |
-| FreeRTOS RC Car | 센서·모터·표시 기능을 Task로 분리한 주행 제어 | 소스·발표·동작 자료 대조 중 |
+| 프로젝트 | 핵심 내용 | 소스·자료 | Notion |
+| --- | --- | --- | --- |
+| RV32I CPU·APB | APB Bus와 누적 SUM 시뮬레이션 | [프로젝트](projects/rv32i-apb/README.md) | [상세 설명](https://www.notion.so/3f902e1d1b2b816d817de45d816842e6) |
+| FIFO UVM Verification | 8비트·깊이 16 FIFO 기능 검증 | [프로젝트](projects/fifo-uvm/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81adac23fd8db5352918) |
+| AXI SPI FND Controller | AXI 레지스터·SPI·FND 연결 | [프로젝트](projects/axi-spi-fnd/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b8148b94ef68594fe9160) |
+| STM32 Elevator | 층 감지·모터·GUI 통합 | [프로젝트](projects/stm32-elevator/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81e09844f66474655601) |
+| FreeRTOS RC Car | Task·Queue·센서 기반 주행 | [프로젝트](projects/freertos-rc-car/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81b18df7c6cf5dd16341) |
 
-## 자료 사용 기준
+## 자료 구성
 
-팀 프로젝트에서는 개인 담당 범위와 팀 전체 결과를 구분합니다. 수치와 동작 결과는 보존된 로그·파형·영상으로 확인된 범위만 기재합니다. AI를 활용한 보고서 작성 및 평가 활동은 포트폴리오 대상에서 제외했습니다.
+AXI SPI FND, Elevator, RC Car의 v4 전송본 소스와 설정 파일은 공개 검토용 묶음으로 준비했습니다. 현재 공개 저장소에는 프로젝트 설명을 제공하며 소스 업로드는 공개 범위 확인 후 진행합니다. STM32 프로젝트는 의존 파일 복원이 필요한 핵심 소스 발췌본이며 실행 준비 사항은 각 README에 적었습니다. FIFO UVM은 원본 코드가 소실되어 최종 발표자료로 검증 결과를 설명합니다. RV32I/APB의 개인 담당은 팀 역할표에 기재된 APB Bus 및 누적 SUM 시뮬레이션입니다.
 
-## 프로젝트별 상세 페이지
+## 학습 코드
 
-| 프로젝트 | GitHub | Notion |
-|---|---|---|
-| RV32I CPU·APB | [코드·자료](projects/rv32i-apb/README.md) | [상세 설명](https://www.notion.so/3f902e1d1b2b816d817de45d816842e6) |
-| FIFO UVM | [코드·자료](projects/fifo-uvm/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81adac23fd8db5352918) |
-| AXI SPI FND | [코드·자료](projects/axi-spi-fnd/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b8148b94ef68594fe9160) |
-| STM32 Elevator | [코드·자료](projects/stm32-elevator/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81e09844f66474655601) |
-| FreeRTOS RC Car | [코드·자료](projects/freertos-rc-car/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81b18df7c6cf5dd16341) |
+[SystemVerilog 학습 자료](study/systemverilog)에는 기존 RV32I 및 RAM 실습이 있습니다. 대표 프로젝트의 팀 결과와 학습 코드는 각 폴더의 설명을 기준으로 확인해 주세요.
+
+## 검증 상태
+
+소스 파일 확인, 발표자료 결과, 영상 동작 확인을 구분해 기재했습니다. 이번 저장소 정리는 펌웨어 빌드·시뮬레이션·보드 재실행 완료를 의미하지 않습니다.

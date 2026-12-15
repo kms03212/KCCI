@@ -1,14 +1,34 @@
 # FIFO UVM Verification
 
-8비트, 깊이 16 동기식 FIFO의 Reset, Full, Empty, 동시 Push/Pop, 랜덤 동작을 UVM으로 검증한 프로젝트입니다. 발표 자료에는 정의한 기능 커버리지 100%가 기재돼 있습니다. 최종 발표자료에는 Scoreboard FAIL 0과 정의한 기능 커버리지 100%가 기록돼 있습니다.
+[Notion 상세 페이지](https://www.notion.so/43702e1d1b2b81adac23fd8db5352918)
 
-## 확인 중인 내용
+## 프로젝트 개요
 
-코드 원본은 소실되어 최종 발표자료의 결과를 기준으로 설명합니다. 전송된 fifo.sv와 tb_fifo_uvm.sv는 0바이트로 원본 소스를 재실행할 수 없습니다.
+8비트·깊이 16 동기식 FIFO의 기능을 SystemVerilog UVM 환경에서 검증한 프로젝트입니다.
 
-이 문서는 포트폴리오 초안입니다. 원본 코드와 결과 자료를 대조한 뒤 확정합니다.
+[최종 발표자료](https://docs.google.com/presentation/d/1058nQmnLubhgCpmWL-e_w-CSyZ2R9Ocm/edit) · [GitHub](https://github.com/kms03212/KCCI/tree/main/projects/fifo-uvm)
 
-## Notion 상세 설명
+## 검증 구조
 
-https://www.notion.so/43702e1d1b2b81adac23fd8db5352918
+Driver로 입력을 구동하고 Monitor로 동작을 관찰합니다. Scoreboard로 기대 결과와 실제 출력을 비교하고 Coverage로 계획한 시나리오의 수행 여부를 확인합니다.
 
+| 시나리오 | 검증 대상 |
+| --- | --- |
+| Reset | 초기화 동작 |
+| Full / Empty | FIFO 경계 상태 |
+| 동시 Push/Pop | 동시 요청 처리 |
+| Random | 다양한 입력 조합 |
+
+## 최종 결과
+
+최종 발표자료 기준 **Scoreboard FAIL 0**, **정의한 기능 커버리지 100%**입니다. 이 수치는 발표자료에서 정의한 검증 범위에 해당합니다.
+
+## 자료 상태
+
+원본 RTL과 UVM 테스트벤치는 소실되어 최종 발표자료를 근거로 설명합니다. 보존 로그의 최종 실행본 여부는 확인되지 않아 최종 결과 수치로 사용하지 않습니다.
+
+## 보존된 환경 화면
+
+[이미지와 상세 자료](https://www.notion.so/43702e1d1b2b81adac23fd8db5352918)
+
+Verdi 환경 참고 화면이며 최종 커버리지 결과 화면은 아닙니다.
