@@ -11,3 +11,7 @@
 ## Notion 상세 설명
 
 https://www.notion.so/43702e1d1b2b81adac23fd8db5352918
+
+## 보존 로그에서 확인한 결과
+
+`0906_fifo_uvm/verdiLog/sim.log` 기준 Scoreboard PASS 2,970 / FAIL 0 / SKIP 6입니다. Coverage Report는 Overall 98.27%, push 100%, pop 100%, full 100%, empty 100%, wdata 99.61%, rdata 88.28%, push/pop 100%입니다. 발표자료의 100%와 Overall 98.27%는 동일한 수치로 취급하지 않습니다.
