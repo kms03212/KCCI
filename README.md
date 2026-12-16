@@ -1,25 +1,49 @@
-# 김민선 · RTL·FPGA 설계 및 기능 검증
+# 김민선 · Digital Design & Verification Portfolio
 
-CPU·버스·UVM 검증과 임베디드 통합 프로젝트를 정리한 포트폴리오 저장소입니다.
+대한상공회의소 서울기술교육센터 **AI 시스템반도체 설계 과정**(2026.07.07 – 2027.02.03)에서 진행한 프로젝트와 실습 코드를 정리한 저장소입니다.
+RTL 설계와 UVM 검증을 중심으로, AXI SoC·STM32 펌웨어·온디바이스 AI까지 다뤘습니다.
 
-## 프로젝트
+- Notion 포트폴리오: [프로젝트 상세 정리](https://www.notion.so/3f902e1d1b2b81d588fdf2287a66f64d)
+- Contact: kms03212@naver.com
 
-| 프로젝트 | 핵심 내용 | 소스·자료 | Notion |
+## 폴더 구성
+
+```
+KCCI/
+├── projects/                # 완료한 프로젝트 (각 폴더에 README)
+│   ├── fifo-uvm/            # FIFO UVM 검증
+│   ├── rv32i-apb/           # RV32I Multi-Cycle CPU + APB Bus
+│   ├── sensor-uart-fifo/    # Sensor · Stopwatch · UART FIFO 통합 (FPGA)
+│   ├── axi-spi-fnd/         # MicroBlaze · AXI4-Lite · SPI · FND
+│   ├── face-fortune/        # 온디바이스 AI 동물상 · 포켓몬 모듈
+│   ├── freertos-rc-car/     # STM32 FreeRTOS RC Car
+│   └── stm32-elevator/      # STM32 3층 엘리베이터
+└── study/                   # 수업 실습 코드
+    ├── systemverilog/       # RV32I CPU, RAM 실습
+    └── verilog/
+```
+
+## Projects
+
+| 분야 | 프로젝트 | 기간 · 인원 | 내 역할 / 결과 |
 | --- | --- | --- | --- |
-| RV32I CPU·APB | APB Bus와 누적 SUM 시뮬레이션 | [프로젝트](projects/rv32i-apb/README.md) | [상세 설명](https://www.notion.so/3f902e1d1b2b816d817de45d816842e6) |
-| FIFO UVM Verification | 8비트·깊이 16 FIFO 기능 검증 | [프로젝트](projects/fifo-uvm/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81adac23fd8db5352918) |
-| AXI SPI FND Controller | AXI 레지스터·SPI·FND 연결 | [프로젝트](projects/axi-spi-fnd/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b8148b94ef68594fe9160) |
-| STM32 Elevator | 층 감지·모터·GUI 통합 | [프로젝트](projects/stm32-elevator/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81e09844f66474655601) |
-| FreeRTOS RC Car | Task·Queue·센서 기반 주행 | [프로젝트](projects/freertos-rc-car/README.md) | [상세 설명](https://www.notion.so/43702e1d1b2b81b18df7c6cf5dd16341) |
+| Verification | [FIFO UVM Verification](projects/fifo-uvm) | 2026.08.31 – 09.07 · 개인 | UVM 환경 직접 구성, Random 5,000회 FAIL 0 · Coverage 100% |
+| RTL / SoC | [RV32I CPU + APB Bus](projects/rv32i-apb) | 2026.09.07 – 09.16 · 4인 | APB Requester · Completer 설계, 누적합 SW 통합 시뮬레이션(결과 55) |
+| FPGA | [Sensor · UART FIFO 통합 시스템](projects/sensor-uart-fifo) | 2026.08 · 2인 | UART 명령으로 제어하는 시계 · 스톱워치 · DHT11 · HC-SR04 |
+| SoC | [AXI SPI FND Controller](projects/axi-spi-fnd) | 2026.11 | MicroBlaze · AXI4-Lite 레지스터 · SPI Master/Slave · FND |
+| On-Device AI | [Face Fortune](projects/face-fortune) | 2026.10 · 4인 | 동물상 · 포켓몬 결과 모듈 전체 (MobileNetV2, CNN 60% + 구조 40%) |
+| Embedded | [FreeRTOS RC Car](projects/freertos-rc-car) | 2026.11.12 – 11.17 · 팀 | 초음파 3채널 자동 주행 판단 |
+| Embedded | [STM32 Elevator](projects/stm32-elevator) | 2026.11.05 – 11.09 · 2인 | 포토 인터럽터 · 스텝모터 · UART GUI |
 
-## 자료 구성
+## Skills
 
-AXI SPI FND, Elevator, RC Car의 v4 전송본 소스·설정 파일 61개를 팀 프로젝트 자료로 공개했습니다. Elevator 27개, RC Car 21개, AXI SPI FND 13개이며 원본 주석을 보존했습니다. 개인별 구현 분담과 팀 전체 결과는 구분해 읽어 주세요. STM32 프로젝트는 의존 파일 복원이 필요한 핵심 소스 발췌본이며 실행 준비 사항은 각 README에 적었습니다. FIFO UVM은 원본 코드가 소실되어 최종 발표자료로 검증 결과를 설명합니다. RV32I/APB의 개인 담당은 팀 역할표에 기재된 APB Bus 및 누적 SUM 시뮬레이션입니다.
+| 구분 | 내용 |
+| --- | --- |
+| Language | Verilog, SystemVerilog(UVM), C, Python, RISC-V Assembly |
+| Tool | Vivado · XSIM, Verdi, STM32CubeIDE, FreeRTOS, TensorFlow · TFLite |
+| Board / Bus | Basys3, STM32 NUCLEO-F411RE, Raspberry Pi, AMBA APB, AXI4-Lite, UART · SPI · I2C |
 
-## 학습 코드
+## 자료 범위
 
-[SystemVerilog 학습 자료](study/systemverilog)에는 기존 RV32I 및 RAM 실습이 있습니다. 대표 프로젝트의 팀 결과와 학습 코드는 각 폴더의 설명을 기준으로 확인해 주세요.
-
-## 검증 상태
-
-소스 파일 확인, 발표자료 결과, 영상 동작 확인을 구분해 기재했습니다. 이번 저장소 정리는 펌웨어 빌드·시뮬레이션·보드 재실행 완료를 의미하지 않습니다.
+팀 프로젝트 폴더는 팀 자료이며, 각 README의 "담당"에 적힌 부분이 개인 기여입니다. 원본 주석을 보존했습니다.
+FIFO UVM은 원본 코드가 소실되어 최종 발표자료로 결과를 설명합니다. 저장소 정리는 빌드 · 시뮬레이션 · 보드 재실행 완료를 뜻하지 않습니다.
