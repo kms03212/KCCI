@@ -33,17 +33,17 @@ SPI Master, Master/Slave, SPI/FND, 단일 보드 통합, AXI 통합 테스트벤
 
 위 내용은 보존된 코드 구조를 기준으로 작성했습니다. 최종 보드 동작 영상과 개인 담당 범위는 아직 확인이 필요합니다.
 
-> 아래 파일 경로는 공개 검토용 소스 묶음 기준입니다. 소스는 아직 이 저장소에 업로드하지 않았습니다.
+> 이 폴더는 팀 프로젝트 자료입니다. 공개된 코드 전체를 개인 단독 구현 성과로 주장하지 않으며, 원본 주석과 출처를 보존했습니다.
 
 ## 소스 탐색
 
-- AXI 주변장치 (`src/axi_spi_peripheral.sv`)
-- SPI Master (`src/spi_master.v`), Slave (`src/spi_slave.sv`)
-- FND (`src/fnd_controller.sv`)
-- 버튼 시작·PMOD 점퍼선 Top (`src/spi_fnd_one_board_top.sv`)
-- MicroBlaze 내부 연결 Top (`src/microblaze_spi_fnd_top.sv`)
-- 테스트벤치 5종 (`simulation`)
-- Block Design (`block_design/microblaze_spi_system.bd`), 핀 제약 (`constraints/spi_fnd_one_board.xdc`)
+- [AXI 주변장치](src/axi_spi_peripheral.sv)
+- [SPI Master](src/spi_master.v),[Slave](src/spi_slave.sv)
+- [FND](src/fnd_controller.sv)
+- [버튼 시작·PMOD 점퍼선 Top](src/spi_fnd_one_board_top.sv)
+- [MicroBlaze 내부 연결 Top](src/microblaze_spi_fnd_top.sv)
+- [테스트벤치 5종](simulation)
+- [Block Design](block_design/microblaze_spi_system.bd),[핀 제약](constraints/spi_fnd_one_board.xdc)
 
 ## 시뮬레이션 준비
 

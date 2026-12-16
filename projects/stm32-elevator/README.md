@@ -38,14 +38,14 @@ STM32F411RE에서 1~3층 호출, 층 감지, 스텝모터, 표시 장치와 UART
 
 발표 PPT, 소스·설정 파일, GUI, 시연 영상 4개가 보존돼 있습니다. 개인별 구현 분담은 별도 확인이 필요합니다. 보존 소스는 일부 의존 파일과 원래 include 경로 복원이 필요한 발췌본입니다.
 
-> 아래 파일 경로는 공개 검토용 소스 묶음 기준입니다. 소스는 아직 이 저장소에 업로드하지 않았습니다.
+> 이 폴더는 팀 프로젝트 자료입니다. 공개된 코드 전체를 개인 단독 구현 성과로 주장하지 않으며, 원본 주석과 출처를 보존했습니다.
 
 ## 소스 탐색과 실행 준비
 
-- 서비스 제어 코드 (`src/service/elevator.c`)
-- 센서·모터·표시 드라이버 (`src/drivers`)
-- CubeMX 설정 (`config/20261105_Elevator.ioc`)
-- PC GUI (`gui/elevator_gui.py`)
+- [서비스 제어 코드](src/service/elevator.c)
+- [센서·모터·표시 드라이버](src/drivers)
+- [CubeMX 설정](config/20261105_Elevator.ioc)
+- [PC GUI](gui/elevator_gui.py)
 
 펌웨어는 핵심 소스 발췌본입니다. main.c, HAL 생성 코드와 common/delay/delay.h 등의 의존 파일, 원래 driver 폴더 상대 경로가 필요합니다. .ioc로 프로젝트를 생성한 뒤 원래 폴더 배치와 호출부를 복원해야 합니다. 현재 이 저장소 상태에서 빌드·보드 실행을 검증하지 않았습니다.
 
