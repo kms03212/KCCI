@@ -1,48 +1,62 @@
-# RV32I CPU·APB
+# RV32I CPU · APB Bus
 
 [Notion 상세 페이지](https://www.notion.so/3f902e1d1b2b816d817de45d816842e6)
 
 | 기간 | 인원 | 기술 |
 | --- | --- | --- |
-| 2026.09.07 – 09.16 | 4인 팀 (김승현 · 이성진 · 김민선 · 송재경) | SystemVerilog, RISC-V RV32I, AMBA APB, Vivado, C |
+| 2026.09.07 – 09.16 | 4인 팀 (8조) | SystemVerilog, RISC-V RV32I, AMBA APB, Vivado, C |
 
 ## 한눈에 보기
 
-- **요약**: RV32I 멀티사이클 CPU와 APB 버스(BRAM · GPI · GPO)로 구성한 SoC
-- **담당**: APB Requester · Completer 설계, 누적 SUM SW 탑재 및 시뮬레이션
-- **핵심 구현**: IDLE → SETUP → ACCESS FSM, PADDR[31:28] · PADDR[11:8] 2단계 주소 디코딩 (PSEL0–6)
-- **결과**: 파형으로 RAM 0x12345678 쓰기, GPI 0x5A 읽기, GPO 0x55 출력, 누적합 45 + 10 = 55 확인
-- **Waveform Check**: MEM 다음 클럭에 CPU 주소가 바뀌어 보여도, 전송 주소는 ACCESS 진입 때 저장돼 결과에 영향 없음
+- **요약**: RV32I Multi-Cycle CPU의 메모리 접근을 APB 버스로 BRAM · 주변장치에 연결한 SoC 팀 프로젝트
+- **담당 (본인 파트)**: APB 구조 및 동작 · 누적 SUM 소프트웨어 탑재 · APB Read/Write 동작 검증
+- **핵심**: APB Requester FSM (IDLE → SETUP → ACCESS), PREADY 확인 후 IDLE 복귀
+- **결과**: 1~10 누적합 프로그램을 CPU에서 실행해 최종 합 **55**가 a0에 저장되는 것을 파형으로 확인, SW/LW가 APB를 거쳐 BRAM Write/Read로 완료되는 것을 확인
 
-![APB 구조](images/apb_structure.png)
+## 팀 구성과 담당 범위
 
+| 파트 | 내용 |
+| --- | --- |
+| 개요 · 구조 · 메모리 | 팀원 |
+| Multi-Cycle CPU | 팀원 |
+| **APB 버스 + 누적 SUM SW 탑재 · 시뮬레이션** | **본인** |
+| R/I-Type UVM 검증 | 팀원 |
 
-## 프로젝트 개요
+## 1. APB 구조 및 동작
 
-RV32I Multi-Cycle CPU의 데이터 접근을 APB 버스로 RAM·GPI·GPO에 연결한 4인 팀 프로젝트입니다.
+![APB 구조](images/apb_structure_fsm.jpg)
 
-[팀 발표자료](https://docs.google.com/presentation/d/1Cd2bdTXQrkmvPB3nXw0TspbnwtKkbtKF/edit) · [GitHub](https://github.com/kms03212/KCCI/tree/main/projects/rv32i-apb)
+CPU의 Memory Access 요청을 APB Bus로 처리합니다.
 
-## 담당 역할
+1. **CPU Request 저장**: CPU의 Address, Write Data, Write 정보를 저장해 APB 전송 동안 주소와 데이터를 유지
+2. **Address Decoding**: Memory Map을 기준으로 접근 대상을 선택 (PSEL0 ~ PSEL6)
+3. **APB Transfer 제어**: FSM으로 IDLE → SETUP → ACCESS 진행, PREADY를 확인하면 전송을 끝내고 IDLE로 복귀
 
-팀 발표자료 역할표 기준으로 APB Bus 및 누적 SUM 소프트웨어 시뮬레이션을 담당했습니다. 전체 구조·메모리, CPU, R/I UVM 검증은 다른 팀원의 담당 파트입니다.
+## 2. 누적 SUM 소프트웨어 동작
 
-## 시스템 구조와 설계
+![누적 SUM 흐름](images/sum_software_flow.jpg)
 
-명령어는 Instruction ROM에서 읽고, 데이터 요청은 CPU에서 APB Requester를 거쳐 RAM·GPI·GPO Completer로 전달됩니다.
+1부터 10까지 누적합을 계산하는 C 프로그램을 RV32I 기계어로 변환해 CPU에서 실행하고, 단계별로 파형을 추적했습니다 (Stack Pointer 초기값 0x1000_0200).
 
-APB Requester는 IDLE, SETUP, ACCESS 상태로 전송을 진행하고 PREADY 응답으로 완료를 확인합니다. 주소 디코딩으로 대상 주변장치를 선택합니다. 발표자료의 GPIO·FND·UART 확장 항목은 인터페이스 준비 단계입니다.
+| 단계 | 파형에서 확인한 내용 |
+| --- | --- |
+| SP · Stack Frame 초기화 | ra와 s0를 Stack에 저장해 함수 호출 전 레지스터 상태 보존 |
+| Frame Pointer · 변수 초기화 | s0를 Frame Pointer로 설정하고 Stack 영역에 a=0, sum=0 저장 |
+| 첫 반복 · 함수 호출 | a를 1 증가시켜 a1=1, a0=0을 준비하고 adder(sum, a) 호출 |
+| 최종 누적합 | 이전 누적합 45와 a=10을 ADD → 55를 반환값 a0에 저장 |
+| 반복 종료 | a=10에서 10 ≤ 9 조건(BLE)이 거짓 → 반복 종료, while(1) 유지 |
 
-## 검증 결과
+![최종 누적합 55](images/sum_final_55.jpg)
 
-1부터 10까지 누적 합산한 프로그램의 최종 결과는 55입니다. 발표자료에는 BRAM 읽기·쓰기와 Stack 사용 과정도 포함돼 있습니다.
+## 3. APB Read / Write 동작 검증
 
-## 자료 범위
+![APB Read/Write 파형](images/apb_read_write_wave.jpg)
 
-전송본에는 CPU RTL과 테스트벤치가 보존돼 있습니다. APB 소스는 reference 경로에 있어 개인 구현 코드로 확정하지 않았습니다. 일부 CPU 파형에는 예시라는 편집 메모가 있으므로 실제 실행 결과의 근거로 사용하지 않습니다.
+- **Store (SW)**: APB Write 전송 → BRAM Write 완료
+- **Load (LW)**: APB Read 전송 → BRAM Read 완료
+- Write와 Read 모두 SETUP → ACCESS 단계를 거쳐 PREADY 응답으로 완료되는 것을 확인
 
-## 구조도
+## 자료
 
-[이미지와 상세 자료](https://www.notion.so/3f902e1d1b2b816d817de45d816842e6)
-
-팀 발표자료의 CPU 데이터패스 설명 이미지입니다. 본인의 APB 담당 범위와 전체 CPU 설계 범위를 구분합니다.
+- 팀 발표자료: [Google Slides](https://docs.google.com/presentation/d/1Cd2bdTXQrkmvPB3nXw0TspbnwtKkbtKF/edit) (본인 파트: APB 구조 및 동작 ~ APB Read/Write 동작 검증)
+- 제출 코드는 팀 공유본입니다.
