@@ -2,6 +2,21 @@
 
 [Notion 상세 페이지](https://www.notion.so/3f902e1d1b2b816d817de45d816842e6)
 
+| 기간 | 인원 | 기술 |
+| --- | --- | --- |
+| 2026.09.07 – 09.16 | 4인 팀 (김승현 · 이성진 · 김민선 · 송재경) | SystemVerilog, RISC-V RV32I, AMBA APB, Vivado, C |
+
+## 한눈에 보기
+
+- **요약**: RV32I 멀티사이클 CPU와 APB 버스(BRAM · GPI · GPO)로 구성한 SoC
+- **담당**: APB Requester · Completer 설계, 누적 SUM SW 탑재 및 시뮬레이션
+- **핵심 구현**: IDLE → SETUP → ACCESS FSM, PADDR[31:28] · PADDR[11:8] 2단계 주소 디코딩 (PSEL0–6)
+- **결과**: 파형으로 RAM 0x12345678 쓰기, GPI 0x5A 읽기, GPO 0x55 출력, 누적합 45 + 10 = 55 확인
+- **Waveform Check**: MEM 다음 클럭에 CPU 주소가 바뀌어 보여도, 전송 주소는 ACCESS 진입 때 저장돼 결과에 영향 없음
+
+![APB 구조](images/apb_structure.png)
+
+
 ## 프로젝트 개요
 
 RV32I Multi-Cycle CPU의 데이터 접근을 APB 버스로 RAM·GPI·GPO에 연결한 4인 팀 프로젝트입니다.

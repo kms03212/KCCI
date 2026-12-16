@@ -2,6 +2,21 @@
 
 [Notion 상세 페이지](https://www.notion.so/43702e1d1b2b81adac23fd8db5352918)
 
+| 기간 | 인원 | 기술 |
+| --- | --- | --- |
+| 2026.08.31 – 09.07 | 개인 프로젝트 | SystemVerilog, UVM, Vivado, XSIM |
+
+## 한눈에 보기
+
+- **요약**: 8bit · 16-depth 동기식 FIFO의 UVM 검증 환경
+- **담당**: FIFO RTL 설계와 UVM 검증 환경 전체 (Sequence · Driver · Monitor · Scoreboard · Coverage)
+- **시퀀스**: Reset 5 · Full 32 · Empty 32 · Concurrent 5 · Random 5,000회
+- **결과**: Scoreboard FAIL 0, 기능 커버리지 100% (Operation 4 × State 3 교차 조합 포함)
+- **Design Point**: Clocking Block으로 Driver는 posedge 후 #1에 구동, Monitor는 #1step에 샘플링해 race condition 방지
+
+![UVM 검증 환경](images/uvm_env.png)
+
+
 ## 프로젝트 개요
 
 8비트·깊이 16 동기식 FIFO의 기능을 SystemVerilog UVM 환경에서 검증한 프로젝트입니다.
