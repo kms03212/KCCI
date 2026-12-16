@@ -12,6 +12,7 @@ RTL 설계와 UVM 검증을 중심으로, AXI SoC와 STM32 펌웨어까지 다�
 KCCI/
 ├── projects/                # 완료한 프로젝트 (각 폴더에 README)
 │   ├── fifo-uvm/            # FIFO UVM 검증
+│   ├── airlock-sccb/        # AIR LOCK 팀 프로젝트 중 OV7670 SCCB 파트
 │   ├── rv32i-apb/           # RV32I Multi-Cycle CPU + APB Bus
 │   ├── sensor-uart-fifo/    # Sensor · Stopwatch · UART FIFO 통합 (FPGA)
 │   ├── axi-spi-fnd/         # MicroBlaze · AXI4-Lite · SPI · FND
@@ -27,7 +28,8 @@ KCCI/
 | 분야 | 프로젝트 | 기간 · 인원 | 내 역할 / 결과 |
 | --- | --- | --- | --- |
 | Verification | [FIFO UVM Verification](projects/fifo-uvm) | 2026.08.31 – 09.07 · 개인 | UVM 환경 직접 구성, Random 5,000회 FAIL 0 · Coverage 100% |
-| RTL / SoC | [RV32I CPU + APB Bus](projects/rv32i-apb) | 2026.09.07 – 09.16 · 4인 | APB Requester · Completer 설계, 누적합 SW 통합 시뮬레이션(결과 55) |
+| FPGA | [AIR LOCK · OV7670 SCCB](projects/airlock-sccb) | 2026.12 · 7인 (진행 중) | SCCB Master 설계, Basys3에서 OV7670 레지스터 77개 초기화 (STM32 대체) |
+| RTL / SoC | [RV32I CPU + APB Bus](projects/rv32i-apb) | 2026.09.07 – 09.16 · 4인 | APB 구조 · 누적 SUM SW 탑재 · APB Read/Write 검증 (누적합 55 확인) |
 | FPGA | [Sensor · UART FIFO 통합 시스템](projects/sensor-uart-fifo) | 2026.08 · 2인 | UART 명령으로 제어하는 시계 · 스톱워치 · DHT11 · HC-SR04 |
 | SoC | [AXI SPI FND Controller](projects/axi-spi-fnd) | 2026.11 | MicroBlaze · AXI4-Lite 레지스터 · SPI Master/Slave · FND |
 | Embedded | [FreeRTOS RC Car](projects/freertos-rc-car) | 2026.11.12 – 11.17 · 팀 | 초음파 3채널 자동 주행 판단 |
