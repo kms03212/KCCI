@@ -10,10 +10,12 @@
 
 - **요약**: 시계 · 스톱워치 · 온습도 · 거리 측정을 버튼과 PC(UART)로 제어하는 FPGA 시스템
 - **담당**: 모듈을 나누지 않고 전 모듈(UART · FIFO, 명령 처리, 센서, 시계 · 스톱워치 · FND)을 팀원과 함께 설계 · 디버깅
-- **Troubleshooting**: HC-SR04 거리값이 튀는 문제 → 비동기 Echo 입력을 FSM이 바로 사용해 타이밍 slack이 음수 → Echo에 2단 동기화기(sync1 → sync2) 추가 후 안정화
+- **Troubleshooting**: ASCII Sender Setup 위반(WNS -0.004ns) → 연산 구조 단순화로 WNS +2.113ns / HC-SR04 거리값이 튀는 문제 → 비동기 Echo 입력을 FSM이 바로 사용해 타이밍 slack이 음수 → Echo에 2단 동기화기(sync1 → sync2) 추가 후 안정화
 - **진행 단계**: Stopwatch/Watch → UART TX → FIFO → UART + Stopwatch → Sensor 통합
 
 ## 구성
+
+![전체 시스템 개념도](images/system_concept.jpg)
 
 ```
 PC 터미널
@@ -48,6 +50,14 @@ PC 터미널 <── UART TX <── ASCII Sender
 UART 명령 신호는 [control_unit.v](src/control_unit.v)에서 보드 버튼 신호와 OR로 합쳐, 버튼과 PC가 같은 제어 경로를 사용합니다.
 
 ## Troubleshooting
+
+**ASCII Sender Negative Slack**
+
+- 원인: 센서 값을 10진 ASCII로 바꾸는 경로에 /, % 연산이 들어간 긴 조합논리(Logic Levels 16, CARRY4 ×7)가 생겨 ASCII_SENDER → UART_FIFO 경로에서 Setup 위반 1건 (WNS -0.004ns)
+- 해결: 연산 구조를 단순화해 Timing 재분석 결과 모든 제약 만족 (WNS +2.113ns)
+
+![Negative Slack 해결](images/ts_ascii_sender_slack.jpg)
+
 
 **HC-SR04 거리값이 튀는 문제**
 
