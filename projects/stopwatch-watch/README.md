@@ -4,9 +4,9 @@
 
 | 기간 | 인원 | 기술 |
 | --- | --- | --- |
-| 2026.08 (08.03 발표) | 2인 팀 (김민선 · 김민식) | Verilog HDL, Vivado 2020.2, Basys3(100MHz) |
+| 2026.08 (08.03 발표) | 2인 팀 (김민선: Watch 파트 · 김민식: Stopwatch 파트) | Verilog HDL, Vivado 2020.2, Basys3(100MHz) |
 
-Basys3에서 스톱워치(Run / Stop / Clear / Mode / Lap)와 시계(자리 선택, Up/Down 시간 수정)를 하나의 FND로 표시하는 설계입니다.
+Basys3에서 스톱워치(Run / Stop / Clear / Mode / Lap)와 시계(자리 선택, Up/Down 시간 수정)를 하나의 FND로 표시하는 설계입니다. 이 중 **Watch 파트**(자리 선택, Up/Down 시간 수정, 설정 모드, FND 표시)를 담당했습니다.
 
 ![Block Diagram](images/block_diagram.jpg)
 
