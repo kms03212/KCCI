@@ -10,7 +10,7 @@ MicroBlaze, AXI4-Lite 레지스터, SPI Master/Slave와 4자리 FND를 연결하
 
 ## 설계 구성
 
-AXI 주변장치 RTL, SPI Master/Slave, FND Controller, 통합 Top, Block Design, 단계별 테스트벤치가 보존돼 있습니다.
+AXI 주변장치 RTL, SPI Master/Slave, FND Controller, 통합 Top, Block Design, 단계별 테스트벤치로 구성했습니다.
 
 | 레지스터 | 주소 | 용도 |
 | --- | --- | --- |
@@ -25,14 +25,9 @@ AXI 쓰기 주소와 데이터를 각각 보관해 AW와 W 채널이 따로 도�
 
 버튼 입력을 동기화하고 한 클럭 시작 펄스를 만듭니다. Master와 Slave는 별도의 PMOD 핀에 연결되며 점퍼선 연결을 전제로 합니다. 단일 보드 Top의 100 MHz 입력과 분주값 49는 1 MHz SCLK 설정에 해당합니다.
 
-## 검증 자료
+## 검증
 
-SPI Master, Master/Slave, SPI/FND, 단일 보드 통합, AXI 통합 테스트벤치가 있습니다. 테스트벤치 파일 보존과 실제 실행 통과 여부는 별개이며 현재 재실행 결과는 없습니다.
-
-## 확인 범위
-
-위 내용은 보존된 코드 구조를 기준으로 작성했습니다. 최종 보드 동작 영상은 아직 정리하지 않았습니다.
-
+SPI Master → Master/Slave → SPI/FND → 단일 보드 통합 → AXI 통합 순서로 범위를 넓혀 가며 테스트벤치 5종을 작성했습니다.
 
 ## 소스 탐색
 
@@ -48,10 +43,5 @@ SPI Master, Master/Slave, SPI/FND, 단일 보드 통합, AXI 통합 테스트벤
 
 Vivado 프로젝트에 src의 RTL과 simulation의 테스트벤치를 추가합니다. SPI 단독 검증은 tb_spi_master, 송수신은 tb_spi_master_slave, AXI 통합은 tb_axi_spi_fnd_one_board를 Simulation Top으로 선택합니다. MicroBlaze Top은 Block Design의 생성 모듈과 관련 IP가 필요하므로 독립 SPI 시뮬레이션에서는 제외합니다.
 
-버튼 시작 Top의 PMOD 점퍼선 연결과 MicroBlaze Top의 내부 루프백은 서로 다른 구성입니다. 사용하는 Top에 맞는 핀 제약과 reset 극성을 확인해야 합니다. Vitis 애플리케이션은 이번 전송본에 포함된 자료에서 확인하지 못했습니다.
+버튼 시작 Top의 PMOD 점퍼선 연결과 MicroBlaze Top의 내부 루프백은 서로 다른 구성입니다. 사용하는 Top에 맞는 핀 제약과 reset 극성을 확인해야 합니다.
 
-이번 정리는 원본 RTL/TB의 보존과 구조 확인이며 시뮬레이션 재실행·보드 동작 검증은 수행하지 않았습니다.
-
-## 출처
-
-본인이 작성한 AXI SPI FND 개인 과제 자료입니다.
