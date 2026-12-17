@@ -18,6 +18,7 @@ KCCI/
 │   ├── sensor-uart-fifo/    # Sensor · Stopwatch · UART FIFO 통합 (FPGA)
 │   ├── axi-spi-fnd/         # MicroBlaze · AXI4-Lite · SPI · FND
 │   ├── freertos-rc-car/     # STM32 FreeRTOS RC Car
+│   ├── stm32-analog-clock/  # STM32 스텝모터 아날로그 시계
 │   └── stm32-elevator/      # STM32 3층 엘리베이터
 └── study/                   # 수업 실습 코드
     ├── systemverilog/       # RV32I CPU, RAM 실습
@@ -36,6 +37,7 @@ KCCI/
 | SoC | [AXI SPI FND Controller](projects/axi-spi-fnd) | 2026.11 · 개인 | AXI4-Lite 주변장치 · SPI Master/Slave · FND · 테스트벤치 5종 직접 구현 |
 | Embedded | [FreeRTOS RC Car](projects/freertos-rc-car) | 2026.11.12 – 11.17 · 팀 | 초음파 3채널 자동 주행 판단 |
 | Embedded | [STM32 Elevator](projects/stm32-elevator) | 2026.11.05 – 11.09 · 2인 | 층 감지 방향 검사 · FAULT 처리, 스텝모터 · UART GUI |
+| Embedded | [STM32 Analog Clock](projects/stm32-analog-clock) | 2026.10 · 팀 | DS3231 시각을 스텝모터 3개 바늘로 표시, 최단 방향 스텝 제어 |
 
 ## Skills
 
