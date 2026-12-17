@@ -4,7 +4,7 @@
 
 ## 프로젝트 개요
 
-MicroBlaze, AXI4-Lite 레지스터, SPI Master/Slave와 4자리 FND를 연결하는 Basys3 기반 프로젝트입니다.
+MicroBlaze, AXI4-Lite 레지스터, SPI Master/Slave와 4자리 FND를 연결하는 Basys3 기반 **개인 과제**입니다. AXI 주변장치, SPI Master/Slave, FND 컨트롤러, 테스트벤치 5종을 모두 직접 작성했습니다.
 
 [GitHub](https://github.com/kms03212/KCCI/tree/main/projects/axi-spi-fnd)
 
@@ -31,9 +31,8 @@ SPI Master, Master/Slave, SPI/FND, 단일 보드 통합, AXI 통합 테스트벤
 
 ## 확인 범위
 
-위 내용은 보존된 코드 구조를 기준으로 작성했습니다. 최종 보드 동작 영상과 개인 담당 범위는 아직 확인이 필요합니다.
+위 내용은 보존된 코드 구조를 기준으로 작성했습니다. 최종 보드 동작 영상은 아직 정리하지 않았습니다.
 
-> 이 폴더는 팀 프로젝트 자료입니다. 공개된 코드 전체를 개인 단독 구현 성과로 주장하지 않으며, 원본 주석과 출처를 보존했습니다.
 
 ## 소스 탐색
 
@@ -55,4 +54,4 @@ Vivado 프로젝트에 src의 RTL과 simulation의 테스트벤치를 추가합�
 
 ## 출처
 
-사용자가 제공한 v4 전송본의 AXI SPI FND 프로젝트 자료입니다. 개인 담당 범위는 별도 확인이 필요합니다.
+본인이 작성한 AXI SPI FND 개인 과제 자료입니다.
