@@ -33,7 +33,7 @@ KCCI/
 | FPGA | [AIR LOCK · OV7670 SCCB](projects/airlock-sccb) | 2026.12 · 7인 (진행 중) | SCCB Master 설계, Basys3에서 OV7670 레지스터 77개 초기화 (STM32 대체) |
 | RTL / SoC | [RV32I CPU + APB Bus](projects/rv32i-apb) | 2026.09.07 – 09.16 · 4인 | APB 구조 · 누적 SUM SW 탑재 · APB Read/Write 검증 (누적합 55 확인) |
 | FPGA | [Sensor · UART FIFO 통합 시스템](projects/sensor-uart-fifo) | 2026.08 · 2인 | UART 명령 제어 통합 시스템, HC-SR04 Echo 동기화로 거리값 안정화 |
-| FPGA | [Stopwatch & Watch](projects/stopwatch-watch) | 2026.08 · 2인 | Watch 파트 담당: 자리 선택 · Up/Down 수정 · 설정 모드, FND 통합 |
+| FPGA | [Stopwatch & Watch](projects/stopwatch-watch) | 2026.08 · 2인 | Watch 파트 · top 통합 담당, reset · 버튼 충돌 등 트러블슈팅 4건 해결 |
 | SoC | [AXI SPI FND Controller](projects/axi-spi-fnd) | 2026.11 · 개인 | AXI4-Lite 주변장치 · SPI Master/Slave · FND · 테스트벤치 5종 직접 구현 |
 | Embedded | [FreeRTOS RC Car](projects/freertos-rc-car) | 2026.11.12 – 11.17 · 팀 | 초음파 3채널 자동 주행 판단 |
 | Embedded | [STM32 Elevator](projects/stm32-elevator) | 2026.11.05 – 11.09 · 2인 | 층 감지 방향 검사 · FAULT 처리, 스텝모터 · UART GUI |
