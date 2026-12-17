@@ -9,7 +9,8 @@
 ## 한눈에 보기
 
 - **요약**: 시계 · 스톱워치 · 온습도 · 거리 측정을 버튼과 PC(UART)로 제어하는 FPGA 시스템
-- **담당**: [본인 담당 모듈 입력]
+- **담당**: 모듈을 나누지 않고 전 모듈(UART · FIFO, 명령 처리, 센서, 시계 · 스톱워치 · FND)을 팀원과 함께 설계 · 디버깅
+- **Troubleshooting**: HC-SR04 거리값이 튀는 문제 → 비동기 Echo 입력을 FSM이 바로 사용해 타이밍 slack이 음수 → Echo에 2단 동기화기(sync1 → sync2) 추가 후 안정화
 - **진행 단계**: Stopwatch/Watch → UART TX → FIFO → UART + Stopwatch → Sensor 통합
 
 ## 구성
@@ -48,6 +49,10 @@ UART 명령 신호는 [control_unit.v](src/control_unit.v)에서 보드 버튼 �
 
 ## Troubleshooting
 
-[문제 → 원인 → 해결 입력]
+**HC-SR04 거리값이 튀는 문제**
+
+- 원인: FPGA 클럭과 무관하게 들어오는 Echo 신호를 FSM이 바로 사용해, 타이밍 분석에서 slack이 음수로 나옴
+- 해결: Echo 입력에 플립플롭 2단 동기화기(`sync1 → sync2`)를 넣고, 상태 전이와 펄스 폭 계수를 동기화된 신호로만 판단 ([sr04_controller.v](src/sr04_controller.v))
+- 결과: 거리값이 안정적으로 측정됨
 
 > 팀 제출 코드(`UART_sensor_stopwatch_김민선_이성진.zip`)를 그대로 옮겼습니다. 재빌드 · 보드 재실행은 하지 않았습니다.
