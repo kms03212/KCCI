@@ -33,15 +33,9 @@ freertos.c는 Motor, Button, Comm, Distance, Display의 기능 Task 5개와 defa
 
 ## 결과와 한계
 
-영상은 경로 주행 결과를 보여줍니다. 내부 센서 거리값과 수동 모드는 영상만으로 확인할 수 없어 발표자료·코드 설명에 근거합니다. 코너에서 초음파 측정값이 흔들리고 바닥·배터리 상태에 따라 주행 결과가 달라질 수 있습니다.
+코너에서 초음파 측정값이 흔들리고 바닥·배터리 상태에 따라 주행 결과가 달라질 수 있습니다.
 
-## 자료와 역할
-
-최종 발표자료, 시연 MP4, 소스·설정 파일이 보존돼 있습니다. 개인별 구현 분담은 별도 확인이 필요합니다. 보존 소스는 CubeMX 생성 코드와 HAL·RTOS 의존 파일, 원래 include 경로 복원이 필요한 발췌본입니다.
-
-> 이 폴더는 팀 프로젝트 자료입니다. 공개된 코드 전체를 개인 단독 구현 성과로 주장하지 않으며, 원본 주석과 출처를 보존했습니다.
-
-## 소스 탐색과 실행 준비
+## 소스
 
 - [Task·Queue·Mutex 생성](src/freertos.c)
 - [주행 제어](src/tasks/motor_control_task/motor_control_task.c)
@@ -49,8 +43,3 @@ freertos.c는 Motor, Button, Comm, Distance, Display의 기능 Task 5개와 defa
 - [메시지 정의](src/message.h)
 - [CubeMX 설정](config/20261112_RTOS_RC_Car.ioc)
 
-펌웨어는 핵심 소스 발췌본입니다. .ioc를 STM32CubeMX/CubeIDE에서 열고 HAL, FreeRTOS/CMSIS-OS, main.h, usart.h, tim.h, i2c.h 등 생성 코드와 설정을 복원해야 합니다. freertos.c의 ap/task 및 ap/message.h, Task 내부 driver 상대 경로는 원래 프로젝트 구조를 참조하므로 현재 폴더에 맞는 경로 복원이 필요합니다. 단순 복사만으로 빌드가 완료된다고 보장하지 않습니다. 이번 정리는 코드 구조 확인이며 펌웨어 빌드·보드 재실행은 수행하지 않았습니다.
-
-## 출처
-
-사용자가 제공한 v4 전송본의 팀 프로젝트 소스입니다. 원본 주석과 파일 내용을 보존했습니다. 개인 구현 분담은 별도 확인이 필요합니다.

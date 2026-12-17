@@ -65,4 +65,4 @@ UART 명령 신호는 [control_unit.v](src/control_unit.v)에서 보드 버튼 �
 - 해결: Echo 입력에 플립플롭 2단 동기화기(`sync1 → sync2`)를 넣고, 상태 전이와 펄스 폭 계수를 동기화된 신호로만 판단 ([sr04_controller.v](src/sr04_controller.v))
 - 결과: 거리값이 안정적으로 측정됨
 
-> 팀 제출 코드(`UART_sensor_stopwatch_김민선_이성진.zip`)를 그대로 옮겼습니다. 재빌드 · 보드 재실행은 하지 않았습니다.
+
