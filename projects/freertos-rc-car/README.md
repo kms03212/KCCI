@@ -4,7 +4,9 @@
 
 ## 프로젝트 개요
 
-STM32와 FreeRTOS로 센서 측정, 모터 제어, 사용자 입력과 표시 기능을 나눈 RC Car 팀 프로젝트입니다.
+STM32와 FreeRTOS로 센서 측정, 모터 제어, 사용자 입력과 표시 기능을 나눈 RC Car 2인 팀 프로젝트입니다(김민선 · 장병옥).
+
+- **담당**: HC-SR04 3채널 거리값을 이용한 자동 주행 판단(전방 우선 판단, 좌우 비교 회피, 3회 측정 후 명령 전환)과 PWM 모터 제어
 
 [GitHub](https://github.com/kms03212/KCCI/tree/main/projects/freertos-rc-car)
 
