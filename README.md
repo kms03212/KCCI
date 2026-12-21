@@ -10,20 +10,17 @@ RTL 설계와 UVM 검증을 중심으로, AXI SoC와 STM32 펌웨어까지 다�
 
 ```
 KCCI/
-├── projects/                # 완료한 프로젝트 (각 폴더에 README)
-│   ├── fifo-uvm/            # FIFO UVM 검증
-│   ├── airlock-sccb/        # AIR LOCK 팀 프로젝트 중 OV7670 SCCB 파트
-│   ├── rv32i-apb/           # RV32I Multi-Cycle CPU + APB Bus
-│   ├── stopwatch-watch/     # Basys3 Stopwatch & Watch
-│   ├── sensor-uart-fifo/    # Sensor · Stopwatch · UART FIFO 통합 (FPGA)
-│   ├── axi-spi-fnd/         # MicroBlaze · AXI4-Lite · SPI · FND
-│   ├── freertos-rc-car/     # STM32 FreeRTOS RC Car
-│   ├── stm32-analog-clock/  # STM32 스텝모터 아날로그 시계
-│   ├── stm32-elevator/      # STM32 3층 엘리베이터
-│   └── stm32-lcd-multidisplay/ # STM32 LCD 멀티 디스플레이 (개인 과제)
-└── study/                   # 수업 실습 코드
-    ├── systemverilog/       # RV32I CPU, RAM 실습
-    └── verilog/
+└── projects/                # 완료한 프로젝트 (각 폴더에 README)
+    ├── fifo-uvm/            # FIFO UVM 검증
+    ├── airlock-sccb/        # AIR LOCK 팀 프로젝트 중 OV7670 SCCB 파트
+    ├── rv32i-apb/           # RV32I Multi-Cycle CPU + APB Bus
+    ├── stopwatch-watch/     # Basys3 Stopwatch & Watch
+    ├── sensor-uart-fifo/    # Sensor · Stopwatch · UART FIFO 통합 (FPGA)
+    ├── axi-spi-fnd/         # MicroBlaze · AXI4-Lite · SPI · FND
+    ├── freertos-rc-car/     # STM32 FreeRTOS RC Car
+    ├── stm32-analog-clock/  # STM32 스텝모터 아날로그 시계
+    ├── stm32-elevator/      # STM32 3층 엘리베이터
+    └── stm32-lcd-multidisplay/ # STM32 LCD 멀티 디스플레이 (개인 과제)
 ```
 
 ## Projects
