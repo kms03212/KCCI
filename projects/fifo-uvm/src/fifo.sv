@@ -93,7 +93,6 @@ module control_unit_ #(
     assign empty = empty_reg;
 
     // State register
-    // Active-Low Asynchronous Reset
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             wptr_reg  <= '0;
