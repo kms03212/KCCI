@@ -4,7 +4,7 @@
 
 | 기간 | 인원 | 기술 |
 | --- | --- | --- |
-| 2026.09.01 – 09.07 (09.07 발표) | 개인 프로젝트 | SystemVerilog, UVM, Vivado, XSIM |
+| 2026.08.31 – 09.07 (09.07 발표) | 개인 프로젝트 | SystemVerilog, UVM, Vivado, XSIM |
 
 ## 한눈에 보기
 

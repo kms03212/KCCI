@@ -27,9 +27,9 @@ KCCI/
 
 | 분야 | 프로젝트 | 기간 · 인원 | 내 역할 / 결과 |
 | --- | --- | --- | --- |
-| Verification | [FIFO UVM Verification](projects/fifo-uvm) | 2026.09.01 – 09.07 · 개인 | UVM 환경 직접 구성, Random 5,000회 FAIL 0 · Coverage 100% |
+| Verification | [FIFO UVM Verification](projects/fifo-uvm) | 2026.08.31 – 09.07 · 개인 | UVM 환경 직접 구성, Random 5,000회 FAIL 0 · Coverage 100% |
 | SoC | [AXI SPI FND Controller](projects/axi-spi-fnd) | 2026.11.18 – 11.25 · 개인 | AXI4-Lite 주변장치 · SPI Master → Slave 전송 · FND · 테스트벤치 5종 직접 구현 |
-| FPGA | [Sensor · UART FIFO 통합 시스템](projects/sensor-uart-fifo) | 2026.08.12 – 08.18 · 2인 | UART 명령 제어 통합 시스템, HC-SR04 Echo 동기화로 거리값 안정화 |
+| FPGA | [Sensor · UART FIFO 통합 시스템](projects/sensor-uart-fifo) | 2026.08.10 – 08.18 · 2인 | UART 명령 제어 통합 시스템, HC-SR04 Echo 동기화로 거리값 안정화 |
 | FPGA | [AIR LOCK · OV7670 SCCB](projects/airlock-sccb) | 2026.12.11 – · 7인 (진행 중) | SCCB Master 설계, Basys3에서 OV7670 레지스터 77개 초기화 (STM32 대체) |
 | RTL / SoC | [RV32I CPU + APB Bus](projects/rv32i-apb) | 2026.09.11 – 09.16 · 4인 | APB 구조 · 누적 SUM SW 탑재 · APB Read/Write 검증 (누적합 55 확인) |
 | FPGA | [Stopwatch & Watch](projects/stopwatch-watch) | 2026.07.29 – 08.04 · 2인 | Watch 파트 · top 통합 담당, reset · 버튼 충돌 등 트러블슈팅 4건 해결 |
