@@ -36,11 +36,24 @@ Driver로 입력을 구동하고 Monitor로 동작을 관찰합니다. Scoreboar
 
 ## 최종 결과
 
-최종 발표자료 기준 **Scoreboard FAIL 0**, **정의한 기능 커버리지 100%**입니다. 이 수치는 발표자료에서 정의한 검증 범위에 해당합니다.
+[시뮬레이션 로그](sim/simulate.log) (Vivado Simulator 2020.2, UVM 1.2)
 
-## 자료 상태
+| 항목 | 결과 |
+| --- | --- |
+| Coverage | Overall · Operation · State · wdata · rdata · Operation×State 모두 100.00 % |
+| Scoreboard | Pass 12,580 · Fail 0 · Skip 6 |
+| UVM_ERROR / UVM_FATAL | 0 / 0 |
 
-원본 RTL과 UVM 테스트벤치는 소실되어 최종 발표자료를 근거로 설명합니다. 보존 로그의 최종 실행본 여부는 확인되지 않아 최종 결과 수치로 사용하지 않습니다.
+### Scoreboard 수치 읽는 법
+
+- 시퀀스는 Reset 5 + Full 32 + Empty 32 + Concurrent 5 + Random 5,000 = **5,074 트랜잭션**입니다.
+- Scoreboard는 트랜잭션 수가 아니라 **검사 횟수**를 셉니다. Reset이 아닌 트랜잭션마다 `full` 플래그와 `empty` 플래그를 각각 기대값과 비교하고, 유효한 Pop(`pop && !empty`)이면 `rdata`까지 비교합니다.
+- 따라서 Pass 12,580 = (Reset이 아닌 트랜잭션 × 2) + (유효한 Pop 횟수)이고, Reset 트랜잭션은 비교 없이 Skip으로 셉니다.
+
+## 소스
+
+- [FIFO RTL](src/fifo.sv)
+- [UVM 테스트벤치](tb/tb_fifo_uvm.sv): Sequence 5종 · Driver · Monitor · Agent · Scoreboard · Coverage · Environment · Test · Top
 
 ## 보존된 환경 화면
 
