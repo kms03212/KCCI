@@ -10,6 +10,17 @@ Basys3에서 스톱워치(Run / Stop / Clear / Mode / Lap)와 시계(자리 선�
 
 ![Block Diagram](images/block_diagram.jpg)
 
+## 코드
+
+| 파일 | 내용 |
+| --- | --- |
+| [`src/top_stopwatch_watch.v`](src/top_stopwatch_watch.v) | top 통합 (reset · 버튼 분배) |
+| [`src/watch_control_unit.v`](src/watch_control_unit.v) · [`src/watch_datapath.v`](src/watch_datapath.v) | Watch 파트 |
+| [`src/stopwatch_control_unit.v`](src/stopwatch_control_unit.v) · [`src/stopwatch_datapath.v`](src/stopwatch_datapath.v) | Stopwatch 파트 (김민식) |
+| [`src/fnd_controller.v`](src/fnd_controller.v) · [`src/btn_debounce.v`](src/btn_debounce.v) | FND 표시 · 버튼 디바운스 |
+| [`constrs/Basys-3-Master.xdc`](constrs/Basys-3-Master.xdc) | Basys3 핀 설정 |
+
+
 ## Troubleshooting (4건 모두 직접 해결)
 
 | 문제 | 원인 | 수정 |
