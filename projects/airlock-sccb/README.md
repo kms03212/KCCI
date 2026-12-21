@@ -4,7 +4,7 @@
 
 | 기간 | 인원 | 기술 |
 | --- | --- | --- |
-| 2026.12 (4일, 진행 중) | 7인 팀 | SystemVerilog, Vivado, Basys3, OV7670, Logic 2 |
+| 2026.12.11 – 진행 중 (SCCB 파트 12.15 – 12.16) | 7인 팀 | SystemVerilog, Vivado, Basys3, OV7670, Logic 2 |
 
 ## 프로젝트 개요
 
