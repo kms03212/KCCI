@@ -4,7 +4,7 @@
 
 | 기간 | 인원 | 기술 |
 | --- | --- | --- |
-| 2026.09.07 – 09.16 | 4인 팀 (8조) | SystemVerilog, RISC-V RV32I, AMBA APB, Vivado, C |
+| 2026.09.11 – 09.16 (09.16 발표) | 4인 팀 (8조) | SystemVerilog, RISC-V RV32I, AMBA APB, Vivado, C |
 
 ## 한눈에 보기
 
