@@ -59,4 +59,17 @@ CPU의 Memory Access 요청을 APB Bus로 처리합니다.
 ## 자료
 
 - 팀 발표자료: [Google Slides](https://docs.google.com/presentation/d/1Cd2bdTXQrkmvPB3nXw0TspbnwtKkbtKF/edit) (본인 파트: APB 구조 및 동작 ~ APB Read/Write 동작 검증)
-- 제출 코드는 팀 공유본입니다.
+
+## 코드
+
+제출한 팀 공유본입니다.
+
+| 경로 | 내용 |
+| --- | --- |
+| [`src/apb_requester.sv`](src/apb_requester.sv) | CPU 메모리 접근을 APB 전송으로 바꾸는 Requester (SETUP → ACCESS) |
+| [`src/apb_bram.sv`](src/apb_bram.sv) | APB Slave BRAM |
+| [`src/APB_GPI.sv`](src/APB_GPI.sv) · [`src/APB_GPO.sv`](src/APB_GPO.sv) · [`src/APB_GPIO.sv`](src/APB_GPIO.sv) | APB GPIO 주변장치 |
+| [`src/rv32i_cpu.sv`](src/rv32i_cpu.sv) · [`src/control_unit.sv`](src/control_unit.sv) · [`src/datapath.sv`](src/datapath.sv) | RV32I Multi-Cycle CPU |
+| [`src/instruction_rom.sv`](src/instruction_rom.sv) · [`src/data_memory.sv`](src/data_memory.sv) · [`src/define.svh`](src/define.svh) · [`src/rv32i_pkg.sv`](src/rv32i_pkg.sv) | ROM · 메모리 · 정의 |
+| [`mem/`](mem) | 프로그램 ROM 이미지 (누적 SUM, APB RAM 테스트 등) |
+| [`sim/tb_rv32i.sv`](sim/tb_rv32i.sv) | 시뮬레이션 테스트벤치 |
