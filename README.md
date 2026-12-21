@@ -35,7 +35,7 @@ KCCI/
 | FPGA | [Stopwatch & Watch](projects/stopwatch-watch) | 2026.07.29 – 08.04 · 2인 | Watch 파트 · top 통합 담당, reset · 버튼 충돌 등 트러블슈팅 4건 해결 |
 | Embedded | [FreeRTOS RC Car](projects/freertos-rc-car) | 2026.11.10 – 11.17 · 2인 | 초음파 3채널 자동 주행 판단, PWM 모터 제어 |
 | Embedded | [STM32 Elevator](projects/stm32-elevator) | 2026.11.05 – 11.09 · 2인 | 층 오감지 시 방향 검사 · FAULT 안전 정지, 스텝모터 · UART GUI |
-| Embedded | [STM32 Analog Clock](projects/stm32-analog-clock) | 2026.10.19 – 10.26 · 4인 | DS3231 시각을 스텝모터 3개 바늘로 표시, 최단 방향 스텝 제어 |
+| Embedded | [STM32 Analog Clock](projects/stm32-analog-clock) | 2026.10.19 – 10.26 · 4인 | DS3231 시각을 스텝모터 3개 바늘로 표시, 1ms 스텝 제어 |
 | Embedded | [STM32 LCD Multi-Display](projects/stm32-lcd-multidisplay) | 2026.10.27 – 11.01 · 개인 | 달력 · 온습도 · 초음파 줄자 · 스톱워치 · 시계를 모드별로 LCD 표시 |
 
 ## Skills
