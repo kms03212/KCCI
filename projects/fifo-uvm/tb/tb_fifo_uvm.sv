@@ -2,9 +2,7 @@
 import uvm_pkg::*;
 
 
-//============================================================
-// 0. Interface
-//============================================================
+// Interface
 interface fifo_if (
     input clk
 );
@@ -47,10 +45,7 @@ interface fifo_if (
 endinterface
 
 
-
-//============================================================
-// 1. Sequence Item
-//============================================================
+// Sequence Item
 class fifo_seq_item extends uvm_sequence_item;
 
     rand bit       push;
@@ -61,22 +56,6 @@ class fifo_seq_item extends uvm_sequence_item;
     bit      [7:0] rdata;
     bit            full;
     bit            empty;
-
-
-    //--------------------------------------------------------
-    // VCS 사용 시 사용 가능
-    // Vivado/XSim 2020.2에서는 문제 발생 가능성이 있어 주석 처리
-    //--------------------------------------------------------
-    /*
-    constraint c_push_pop {
-        {push, pop} dist {
-            2'b00 := 1,
-            2'b01 := 4,
-            2'b10 := 4,
-            2'b11 := 1
-        };
-    }
-    */
 
 
     `uvm_object_utils_begin(fifo_seq_item)
@@ -113,10 +92,7 @@ class fifo_seq_item extends uvm_sequence_item;
 endclass
 
 
-
-//============================================================
-// 2-1. Reset Sequence
-//============================================================
+// Reset Sequence
 class fifo_reset_sequence extends uvm_sequence #(fifo_seq_item);
 
     `uvm_object_utils(fifo_reset_sequence)
@@ -152,14 +128,7 @@ class fifo_reset_sequence extends uvm_sequence #(fifo_seq_item);
 endclass
 
 
-
-//============================================================
-// 2-2. Full Sequence
-// Depth = 16
-//
-// 16회 Push : FIFO를 Full 상태까지 채움
-// 추가 16회 Push : Full 상태에서 Push 차단 확인
-//============================================================
+// Full Sequence
 class fifo_full_sequence extends uvm_sequence #(fifo_seq_item);
 
     `uvm_object_utils(fifo_full_sequence)
@@ -173,9 +142,7 @@ class fifo_full_sequence extends uvm_sequence #(fifo_seq_item);
     virtual task body();
 
 
-        //----------------------------------------------------
         // FIFO Full 생성
-        //----------------------------------------------------
         repeat (16) begin
 
             fifo_seq_item f_item;
@@ -196,9 +163,7 @@ class fifo_full_sequence extends uvm_sequence #(fifo_seq_item);
         end
 
 
-        //----------------------------------------------------
         // Full 상태에서 추가 Push
-        //----------------------------------------------------
         repeat (16) begin
 
             fifo_seq_item f_item;
@@ -223,15 +188,7 @@ class fifo_full_sequence extends uvm_sequence #(fifo_seq_item);
 endclass
 
 
-
-//============================================================
-// 2-3. Empty Sequence
-//
-// Full 상태에서 시작
-//
-// 16회 Pop : FIFO를 Empty 상태까지 비움
-// 추가 16회 Pop : Empty 상태에서 Pop 차단 확인
-//============================================================
+// Empty Sequence
 class fifo_empty_sequence extends uvm_sequence #(fifo_seq_item);
 
     `uvm_object_utils(fifo_empty_sequence)
@@ -245,9 +202,7 @@ class fifo_empty_sequence extends uvm_sequence #(fifo_seq_item);
     virtual task body();
 
 
-        //----------------------------------------------------
         // FIFO Empty 생성
-        //----------------------------------------------------
         repeat (16) begin
 
             fifo_seq_item f_item;
@@ -268,9 +223,7 @@ class fifo_empty_sequence extends uvm_sequence #(fifo_seq_item);
         end
 
 
-        //----------------------------------------------------
         // Empty 상태에서 추가 Pop
-        //----------------------------------------------------
         repeat (16) begin
 
             fifo_seq_item f_item;
@@ -295,11 +248,7 @@ class fifo_empty_sequence extends uvm_sequence #(fifo_seq_item);
 endclass
 
 
-
-//============================================================
-// 2-4. Concurrent Sequence
-// Push = 1, Pop = 1
-//============================================================
+// Concurrent Sequence
 class fifo_concurrent_sequence
     extends uvm_sequence #(fifo_seq_item);
 
@@ -341,12 +290,7 @@ class fifo_concurrent_sequence
 endclass
 
 
-
-//============================================================
-// 2-5. Normal Random Sequence
-// 일단 1200회 유지
-// 새 Coverage 결과 확인 후 반복 횟수 결정
-//============================================================
+// Normal Random Sequence
 class fifo_normal_sequence
     extends uvm_sequence #(fifo_seq_item);
 
@@ -386,10 +330,7 @@ class fifo_normal_sequence
 endclass
 
 
-
-//============================================================
-// 3. Driver
-//============================================================
+// Driver
 class fifo_driver extends uvm_driver #(fifo_seq_item);
 
     `uvm_component_utils(fifo_driver)
@@ -408,7 +349,6 @@ class fifo_driver extends uvm_driver #(fifo_seq_item);
         super.new(name, c);
 
     endfunction
-
 
 
     virtual function void build_phase(
@@ -439,7 +379,6 @@ class fifo_driver extends uvm_driver #(fifo_seq_item);
     endfunction
 
 
-
     virtual task pre_set();
 
         f_if.drv_cb.rst_n <= 1'b0;
@@ -450,7 +389,6 @@ class fifo_driver extends uvm_driver #(fifo_seq_item);
         @(f_if.drv_cb);
 
     endtask
-
 
 
     virtual task run_phase(
@@ -483,10 +421,7 @@ class fifo_driver extends uvm_driver #(fifo_seq_item);
 endclass
 
 
-
-//============================================================
-// 4. Monitor
-//============================================================
+// Monitor
 class fifo_monitor extends uvm_monitor;
 
     `uvm_component_utils(fifo_monitor)
@@ -508,7 +443,6 @@ class fifo_monitor extends uvm_monitor;
         super.new(name, c);
 
     endfunction
-
 
 
     virtual function void build_phase(
@@ -540,7 +474,6 @@ class fifo_monitor extends uvm_monitor;
         send = new("send", this);
 
     endfunction
-
 
 
     virtual task run_phase(
@@ -594,10 +527,7 @@ class fifo_monitor extends uvm_monitor;
 endclass
 
 
-
-//============================================================
-// 5. Agent
-//============================================================
+// Agent
 class fifo_agent extends uvm_agent;
 
     `uvm_component_utils(fifo_agent)
@@ -618,7 +548,6 @@ class fifo_agent extends uvm_agent;
         super.new(name, c);
 
     endfunction
-
 
 
     virtual function void build_phase(
@@ -653,7 +582,6 @@ class fifo_agent extends uvm_agent;
     endfunction
 
 
-
     virtual function void connect_phase(
         uvm_phase phase
     );
@@ -670,14 +598,7 @@ class fifo_agent extends uvm_agent;
 endclass
 
 
-
-//============================================================
-// 6. Scoreboard
-//
-// Expected FIFO
-// Data Width = 8 bit
-// Depth      = 16
-//============================================================
+// Scoreboard
 class fifo_scoreboard extends uvm_scoreboard;
 
     `uvm_component_utils(fifo_scoreboard)
@@ -689,9 +610,7 @@ class fifo_scoreboard extends uvm_scoreboard;
     ) recv;
 
 
-    //--------------------------------------------------------
     // Expected FIFO : Depth 16
-    //--------------------------------------------------------
     bit [7:0] expected_fifo [0:15];
 
 
@@ -705,7 +624,6 @@ class fifo_scoreboard extends uvm_scoreboard;
     int skip_cnt = 0;
 
 
-
     function new(
         string name = "fifo_scb",
         uvm_component c = null
@@ -714,7 +632,6 @@ class fifo_scoreboard extends uvm_scoreboard;
         super.new(name, c);
 
     endfunction
-
 
 
     virtual function void build_phase(
@@ -729,7 +646,6 @@ class fifo_scoreboard extends uvm_scoreboard;
     endfunction
 
 
-
     virtual function void write(
         fifo_seq_item f_item
     );
@@ -742,9 +658,7 @@ class fifo_scoreboard extends uvm_scoreboard;
         )
 
 
-        //----------------------------------------------------
         // Reset
-        //----------------------------------------------------
         if(!f_item.rst_n) begin
 
             wr_ptr = 0;
@@ -759,9 +673,7 @@ class fifo_scoreboard extends uvm_scoreboard;
         else begin
 
 
-            //------------------------------------------------
             // FULL 비교
-            //------------------------------------------------
             if(count == 16) begin
 
                 if(f_item.full == 1'b1) begin
@@ -821,10 +733,7 @@ class fifo_scoreboard extends uvm_scoreboard;
             end
 
 
-
-            //------------------------------------------------
             // EMPTY 비교
-            //------------------------------------------------
             if(count == 0) begin
 
                 if(f_item.empty == 1'b1) begin
@@ -884,10 +793,7 @@ class fifo_scoreboard extends uvm_scoreboard;
             end
 
 
-
-            //------------------------------------------------
             // POP
-            //------------------------------------------------
             if(
                 f_item.pop &&
                 !f_item.empty
@@ -943,10 +849,7 @@ class fifo_scoreboard extends uvm_scoreboard;
             end
 
 
-
-            //------------------------------------------------
             // PUSH
-            //------------------------------------------------
             if(
                 f_item.push &&
                 !f_item.full
@@ -973,10 +876,7 @@ class fifo_scoreboard extends uvm_scoreboard;
     endfunction
 
 
-
-    //--------------------------------------------------------
     // Report
-    //--------------------------------------------------------
     virtual function void report_phase(
         uvm_phase phase
     );
@@ -1025,28 +925,7 @@ class fifo_scoreboard extends uvm_scoreboard;
 endclass
 
 
-
-//============================================================
-// 7. Coverage
-//
-// 기존 단순 Coverage
-//
-// push
-// pop
-// full
-// empty
-//
-// 개별 0/1 발생 여부 확인 방식 제거
-//
-//
-// 수정 Coverage
-//
-// Operation
-// FIFO State
-// Operation × State
-// Valid Write Data
-// Valid Read Data
-//============================================================
+// Coverage
 class fifo_coverage
     extends uvm_subscriber #(fifo_seq_item);
 
@@ -1056,20 +935,10 @@ class fifo_coverage
     fifo_seq_item f_item;
 
 
-
     covergroup fifo_cg;
 
 
-        //----------------------------------------------------
         // Operation Coverage
-        //
-        // {push,pop}
-        //
-        // 00 : Idle
-        // 01 : Pop
-        // 10 : Push
-        // 11 : Concurrent
-        //----------------------------------------------------
         cp_op :
         coverpoint {
             f_item.push,
@@ -1091,17 +960,7 @@ class fifo_coverage
         }
 
 
-
-        //----------------------------------------------------
         // FIFO State Coverage
-        //
-        // {full,empty}
-        //
-        // 00 : Normal
-        // 01 : Empty
-        // 10 : Full
-        // 11 : Invalid
-        //----------------------------------------------------
         cp_state :
         coverpoint {
             f_item.full,
@@ -1124,12 +983,7 @@ class fifo_coverage
         }
 
 
-
-        //----------------------------------------------------
         // Write Data Coverage
-        //
-        // 실제 Write 가능한 경우에만 Sampling
-        //----------------------------------------------------
         cp_wdata :
         coverpoint f_item.wdata
         iff (
@@ -1143,12 +997,7 @@ class fifo_coverage
         }
 
 
-
-        //----------------------------------------------------
         // Read Data Coverage
-        //
-        // 실제 Pop 가능한 경우에만 Sampling
-        //----------------------------------------------------
         cp_rdata :
         coverpoint f_item.rdata
         iff (
@@ -1162,18 +1011,12 @@ class fifo_coverage
         }
 
 
-
-        //----------------------------------------------------
-        // 핵심 Cross Coverage
-        //
-        // FIFO State별 Operation 발생 여부
-        //----------------------------------------------------
+        // Cross Coverage
         cx_op_state :
         cross cp_op, cp_state;
 
 
     endgroup
-
 
 
     function new(
@@ -1188,7 +1031,6 @@ class fifo_coverage
     endfunction
 
 
-
     virtual function void write(
         fifo_seq_item t
     );
@@ -1200,10 +1042,7 @@ class fifo_coverage
     endfunction
 
 
-
-    //--------------------------------------------------------
     // Coverage Report
-    //--------------------------------------------------------
     virtual function void report_phase(
         uvm_phase phase
     );
@@ -1282,10 +1121,7 @@ class fifo_coverage
 endclass
 
 
-
-//============================================================
-// 8. Environment
-//============================================================
+// Environment
 class fifo_environment extends uvm_env;
 
     `uvm_component_utils(fifo_environment)
@@ -1296,7 +1132,6 @@ class fifo_environment extends uvm_env;
     fifo_coverage   cov;
 
 
-
     function new(
         string name = "fifo_env",
         uvm_component c = null
@@ -1305,7 +1140,6 @@ class fifo_environment extends uvm_env;
         super.new(name, c);
 
     endfunction
-
 
 
     virtual function void build_phase(
@@ -1338,7 +1172,6 @@ class fifo_environment extends uvm_env;
     endfunction
 
 
-
     virtual function void connect_phase(
         uvm_phase phase
     );
@@ -1362,10 +1195,7 @@ class fifo_environment extends uvm_env;
 endclass
 
 
-
-//============================================================
-// 9. Test
-//============================================================
+// Test
 class fifo_test extends uvm_test;
 
     `uvm_component_utils(fifo_test)
@@ -1390,7 +1220,6 @@ class fifo_test extends uvm_test;
     fifo_environment env;
 
 
-
     function new(
         string name = "fifo_test",
         uvm_component c = null
@@ -1399,7 +1228,6 @@ class fifo_test extends uvm_test;
         super.new(name, c);
 
     endfunction
-
 
 
     virtual function void build_phase(
@@ -1459,7 +1287,6 @@ class fifo_test extends uvm_test;
     endfunction
 
 
-
     virtual task run_phase(
         uvm_phase phase
     );
@@ -1470,9 +1297,7 @@ class fifo_test extends uvm_test;
         phase.raise_objection(this);
 
 
-        //----------------------------------------------------
         // Verification Sequence
-        //----------------------------------------------------
         seq_reset.start(
             env.agt.sqr
         );
@@ -1505,10 +1330,7 @@ class fifo_test extends uvm_test;
 endclass
 
 
-
-//============================================================
-// 10. Testbench Top
-//============================================================
+// Testbench Top
 module tb_fifo_uvm ();
 
 
@@ -1519,11 +1341,9 @@ module tb_fifo_uvm ();
         clk = ~clk;
 
 
-
     fifo_if f_if (
         clk
     );
-
 
 
     fifo dut (
@@ -1545,29 +1365,6 @@ module tb_fifo_uvm ();
         .empty (f_if.empty)
 
     );
-
-
-
-    //--------------------------------------------------------
-    // VCS + Verdi 사용 시 활성화
-    //
-    // Vivado/XSim에서는 주석 상태 유지
-    //--------------------------------------------------------
-    /*
-    initial begin
-
-        $fsdbDumpfile(
-            "wave.fsdb"
-        );
-
-        $fsdbDumpvars(
-            0,
-            tb_fifo_uvm
-        );
-
-    end
-    */
-
 
 
     initial begin
