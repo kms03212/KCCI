@@ -43,6 +43,6 @@ KCCI/
 | 구분 | 내용 |
 | --- | --- |
 | Language | Verilog, SystemVerilog(UVM), C, Python, RISC-V Assembly |
-| Tool | Vivado · XSIM, Verdi, STM32CubeIDE, FreeRTOS, Git |
+| Tool | Vivado · XSIM, STM32CubeIDE, FreeRTOS, Git |
 | Board / Bus | Basys3, STM32 NUCLEO-F411RE, AMBA APB, AXI4-Lite, UART · SPI · I2C |
 
